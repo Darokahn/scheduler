@@ -1,14 +1,14 @@
 #pragma once
+#include <stdint.h>
+#include <stdbool.h>
+#include <stdlib.h>
 
 // TODO
 
 typedef struct {
     void (*tick)(void*);
-    void (*finish)(void*);
-    void* tickData;
-    size_t tickDataSize;
-    void* finishData;
-    size_t finishDataSize;
+    void* data;
+    size_t dataSize;
 
     unsigned int finishTickID;
 } scheduler_job;
@@ -20,9 +20,18 @@ typedef struct {
     unsigned int currentTickID;
 } scheduler_t;
 
-static scheduler_schedule(scheduler_t* scheduler, scheduler_job newJob) {
+static scheduler_t* scheduler_init(scheduler_t* scheduler, int jobTableSize) {
+    scheduler->jobTableSize = jobTableSize;
+    scheduler->jobTable = malloc(jobTableSize * sizeof *scheduler->jobTable);
 }
 
-static scheduler_tick(scheduler_t* scheduler) {
+static bool scheduler_schedule(scheduler_t* scheduler, scheduler_job newJob) {
 }
 
+static bool scheduler_deschedule(scheduler_t* sch, scheduler_job* job) {
+}
+
+static bool scheduler_tick(scheduler_t* sch) {
+    int tick = sch->currentTickID;
+    int slot = tick % sch->jobTableSize;
+}
